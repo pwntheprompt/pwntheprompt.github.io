@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PwnThePrompt — independent AI/LLM security testing. Free, detection-first tools: an AI gateway exposure scanner and a private scam-message checker.">
+<title>PwnThePrompt — I break AI before attackers do</title>
+<style>
+  :root{
+    --bg:#0b0f14; --panel:#121820; --panel2:#0f141b; --line:#1f2a36;
+    --ink:#e6edf3; --muted:#9fb0c0; --dim:#6b7d8f;
+    --accent:#35d6a4; --accent2:#49a7ff; --warn:#f0a73e;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink);
+    font:400 17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+  a{color:var(--accent2); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:860px; margin:0 auto; padding:0 20px}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  /* Hero */
+  header{padding:64px 0 36px; border-bottom:1px solid var(--line)}
+  .brand{display:flex; align-items:center; gap:12px; margin-bottom:18px}
+  .logo{width:42px;height:42px;flex:0 0 42px}
+  .wordmark{font-weight:800; font-size:1.35rem; letter-spacing:.3px}
+  .wordmark .p1{color:var(--accent)} .wordmark .p2{color:var(--ink)}
+  h1{font-size:2.3rem; line-height:1.12; margin:.1em 0 .25em; letter-spacing:-.5px}
+  h1 .amp{color:var(--accent)}
+  .tagline{font-size:1.12rem; color:var(--muted); margin:0 0 18px}
+  .lead{color:var(--muted); max-width:62ch}
+  .badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
+  .badge{font-size:.82rem; color:var(--muted); background:var(--panel); border:1px solid var(--line);
+    border-radius:999px; padding:5px 12px}
+  .badge b{color:var(--accent)}
+
+  section{padding:40px 0; border-bottom:1px solid var(--line)}
+  h2{font-size:.82rem; text-transform:uppercase; letter-spacing:.16em; color:var(--dim); margin:0 0 20px; font-weight:700}
+
+  /* Tool cards */
+  .tools{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  @media (max-width:680px){.tools{grid-template-columns:1fr}}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px; display:flex; flex-direction:column}
+  .card .kicker{font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; font-weight:700}
+  .card h3{margin:0 0 8px; font-size:1.22rem}
+  .card p{color:var(--muted); margin:0 0 14px; font-size:.98rem}
+  .card .meta{font-size:.82rem; color:var(--dim); margin:0 0 16px}
+  .card .cta{margin-top:auto; display:flex; gap:10px; flex-wrap:wrap}
+  .btn{display:inline-block; font-weight:700; font-size:.92rem; border-radius:10px; padding:10px 16px; border:1px solid transparent; cursor:pointer}
+  .btn-primary{background:var(--accent); color:#06231a}
+  .btn-ghost{background:transparent; color:var(--ink); border-color:var(--line)}
+  .btn:hover{text-decoration:none; opacity:.92}
+
+  /* Approach */
+  .principles{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  @media (max-width:680px){.principles{grid-template-columns:1fr}}
+  .pr{background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:16px}
+  .pr h4{margin:0 0 6px; font-size:1rem; color:var(--ink)}
+  .pr p{margin:0; color:var(--muted); font-size:.92rem}
+
+  /* Work */
+  .work{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:24px}
+  .work h3{margin:0 0 10px; font-size:1.3rem}
+  .work p{color:var(--muted); margin:0 0 16px}
+  .work .cta{display:flex; gap:10px; flex-wrap:wrap}
+  .note{font-size:.82rem; color:var(--dim); margin-top:14px}
+
+  footer{padding:30px 0 50px}
+  .frow{display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between}
+  .flinks a{color:var(--muted); margin-right:18px; font-size:.95rem}
+  .fine{color:var(--dim); font-size:.8rem; margin-top:16px; max-width:70ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="3" y="3" width="42" height="42" rx="10" fill="#121820" stroke="#35d6a4" stroke-width="2"/>
+        <path d="M14 17l7 7-7 7" stroke="#35d6a4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M26 31h9" stroke="#49a7ff" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+      <span class="wordmark mono"><span class="p1">Pwn</span><span class="p2">ThePrompt</span></span>
+    </div>
+    <h1>I break AI <span class="amp">before</span> attackers do.</h1>
+    <p class="tagline">Independent AI &amp; LLM security testing — detection-first, authorization-always.</p>
+    <p class="lead">PwnThePrompt studies how attackers target AI systems — exposed model gateways, prompt injection, agentic-offensive frameworks — and ships working, open tools that help people find the exposure first. Everything here is detection-only and built to be verified, not taken on faith.</p>
+    <div class="badges">
+      <span class="badge"><b>Detection-only</b> &nbsp;no exploitation</span>
+      <span class="badge"><b>Authorization-first</b> &nbsp;your systems only</span>
+      <span class="badge"><b>Open &amp; verifiable</b> &nbsp;MIT, self-testing</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>The tools</h2>
+    <div class="tools">
+
+      <div class="card">
+        <div class="kicker">For defenders &amp; teams</div>
+        <h3>AI Gateway Exposure Scanner</h3>
+        <p>Read-only recon that finds exposed, <em>unauthenticated</em> AI gateways and inference endpoints — Ollama, LiteLLM, Dify, Open WebUI, Langflow, RAGFlow. GET-only, zero dependencies, and it refuses anything but hosts you explicitly authorize.</p>
+        <p class="meta mono">Python &middot; MIT &middot; detection-only &middot; <code>--i-am-authorized</code></p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/pwntheprompt/ptp-gateway-scan">View on GitHub</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="kicker">For everyone</div>
+        <h3>Scam Message Checker</h3>
+        <p>Paste a suspicious text, email, or DM and get a plain-English read in seconds — is it a likely scam? No account, no install. It runs entirely in your browser, so <strong>your message never leaves the page</strong>.</p>
+        <p class="meta mono">Web &middot; MIT &middot; zero network calls &middot; private by design</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://pwntheprompt.github.io/ptp-scam-checker/">Open the tool</a>
+          <a class="btn btn-ghost" href="https://github.com/pwntheprompt/ptp-scam-checker">Source</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>How I work</h2>
+    <div class="principles">
+      <div class="pr">
+        <h4>Detection, not exploitation</h4>
+        <p>The tools find and fingerprint exposure. They don't attack, log in, or touch data. "Reachable" is reported as reachable — never overstated as "exploitable."</p>
+      </div>
+      <div class="pr">
+        <h4>Authorization is the first step</h4>
+        <p>Nothing is tested without explicit, written permission for a specific host. No mass scanning, no third-party systems, no surprises.</p>
+      </div>
+      <div class="pr">
+        <h4>Evidence over claims</h4>
+        <p>Every tool ships with a self-test you can run yourself. The findings are reproducible; the methodology is open.</p>
+      </div>
+      <div class="pr">
+        <h4>Aligned with the public record</h4>
+        <p>Framing follows the agentic-threat guidance published by bodies like CISA and the FBI — aligned with that work, not affiliated with or endorsed by it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Work together</h2>
+    <div class="work">
+      <h3>Running self-hosted AI infrastructure?</h3>
+      <p>If your team stands up model gateways, inference endpoints, or agentic tooling, the fastest way to know your exposure is to look before an attacker's agent does. PwnThePrompt offers a focused, detection-only AI exposure assessment — scoped, authorized, and reproducible.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="https://x.com/pwntheprompt">Reach out on X</a>
+        <a class="btn btn-ghost" href="https://github.com/pwntheprompt">GitHub</a>
+      </div>
+      <p class="note">Engagements are scoped in writing and run only against systems you own or are authorized to test.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="frow">
+      <span class="wordmark mono" style="font-size:1.05rem"><span class="p1">Pwn</span><span class="p2">ThePrompt</span></span>
+      <span class="flinks">
+        <a href="https://x.com/pwntheprompt">X / @PwnThePrompt</a>
+        <a href="https://github.com/pwntheprompt">GitHub</a>
+      </span>
+    </div>
+    <p class="fine">
+      PwnThePrompt is an independent AI/LLM security practice. Tools are provided under the MIT License,
+      "as is," for use only against systems you own or are explicitly authorized to test. Nothing here is
+      affiliated with or endorsed by any government agency or employer. &copy; 2026 PwnThePrompt.
+    </p>
+  </footer>
+
+</div>
+</body>
+</html>
