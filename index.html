@@ -43,7 +43,7 @@
   h2{font-size:.82rem; text-transform:uppercase; letter-spacing:.16em; color:var(--dim); margin:0 0 20px; font-weight:700}
 
   /* Tool cards */
-  .tools{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  .tools{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:18px}
   @media (max-width:680px){.tools{grid-template-columns:1fr}}
   .card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px; display:flex; flex-direction:column}
   .card .kicker{font-size:.76rem; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; font-weight:700}
@@ -120,6 +120,17 @@
         <div class="cta">
           <a class="btn btn-primary" href="https://pwntheprompt.github.io/ptp-scam-checker/">Open the tool</a>
           <a class="btn btn-ghost" href="https://github.com/pwntheprompt/ptp-scam-checker">Source</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="kicker">For the whole family</div>
+        <h3>Christmas Family Game Generator</h3>
+        <p>Pick who's playing, how much time, the energy, and what's on hand — get one ready-to-play family game with read-aloud steps. No account, works offline, and <strong>nothing you tap leaves the page</strong>.</p>
+        <p class="meta mono">Web &middot; MIT &middot; zero network calls &middot; works offline</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://pwntheprompt.github.io/ptp-xmas-games/">Open the tool</a>
+          <a class="btn btn-ghost" href="https://github.com/pwntheprompt/ptp-xmas-games">Source</a>
         </div>
       </div>
 
